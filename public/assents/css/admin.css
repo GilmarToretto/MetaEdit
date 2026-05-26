@@ -1,0 +1,372 @@
+:root {
+    --azul-gestor: #4a90e2;
+    --verde-gestor: #8ac49a;
+    --bg-painel: #f4f7fa;
+    --azul-projeto: #4a90e2;
+    --verde-projeto: #8ac49a;
+    --bg-suave: #f4f8fb;
+}
+/* navbar */
+/* Animação de entrada da Navbar (Slide Down) */
+@keyframes admNavSlide {
+    from { transform: translateY(-100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.adm-nav-slide {
+    animation: admNavSlide 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* Itens de Navegação */
+.adm-nav-item {
+    font-weight: 600;
+    color: #888 !important;
+    font-size: 0.9rem;
+    padding: 8px 15px !important;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.adm-nav-item:hover, .adm-nav-item.active {
+    color: var(--azul-gestor) !important;
+    background-color: rgba(74, 144, 226, 0.08);
+}
+
+/* Ativa o Dropdown no Hover (Desktop) */
+@media (min-width: 992px) {
+    .adm-profile-dropdown:hover .adm-dropdown-menu {
+        display: block;
+        margin-top: 0; /* Remove o delay de movimento */
+        animation: admFadeSlide 0.3s ease-out;
+    }
+}
+
+/* Animação suave para o menu aparecer */
+@keyframes admFadeSlide {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Estilização do Menu Dropdown */
+.adm-dropdown-menu {
+    border-radius: 15px !important;
+    padding: 10px !important;
+    min-width: 180px;
+}
+
+.adm-dropdown-menu .dropdown-item {
+    border-radius: 8px;
+    font-weight: 600;
+    color: #555;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+}
+
+.adm-dropdown-menu .dropdown-item:hover {
+    background-color: #f0f7ff;
+    color: var(--azul-gestor);
+}
+
+.adm-dropdown-menu .dropdown-item i {
+    font-size: 1.1rem;
+    vertical-align: middle;
+}
+
+/* Círculo do Perfil */
+.adm-profile-circle {
+    width: 45px;
+    height: 45px;
+    background-color: white;
+    border: 2px solid #f0f0f0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+}
+
+.adm-profile-dropdown:hover .adm-profile-circle {
+    border-color: var(--azul-gestor);
+}
+
+/* Círculo do Perfil (Refinado) */
+.adm-profile-circle {
+    width: 45px;
+    height: 45px;
+    background-color: white;
+    border: 2px solid #f0f0f0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.adm-profile-circle:active {
+    transform: scale(0.9);
+}
+
+/* Cor do Ícone de Menu Mobile */
+.text-azul {
+    color: var(--azul-gestor) !important;
+}
+
+/* Ajuste para Desktop: Sticky-top fixo */
+.sticky-top {
+    z-index: 1040;
+}
+
+/* body {
+    font-family: 'Quicksand', sans-serif;
+    background-color: var(--bg-painel);
+} */
+
+.adm-brand {
+    font-family: 'Pacifico', cursive;
+    color: var(--azul-gestor);
+}
+
+/* Estilização dos Cards Administrativos */
+.adm-card {
+    border: none;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.adm-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08) !important;
+}
+
+.adm-icon-box {
+    width: 60px;
+    height: 60px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+/* Botões de Ação Rápida */
+.adm-btn-add {
+    background-color: var(--verde-gestor);
+    color: white;
+    border-radius: 10px;
+    border: none;
+    padding: 5px 15px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+/* Títulos manuscritos nos cards */
+.adm-card-title {
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    color: #444;
+}
+
+.adm-stat-number {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--azul-gestor);
+}
+
+/* Layout Geral do Footer */
+.adm-ft-main {
+    border-top: 1px solid rgba(0,0,0,0.05);
+}
+
+/* Links do Footer com efeito hover */
+.adm-ft-link {
+    transition: all 0.3s ease;
+}
+
+.adm-ft-link:hover {
+    color: var(--azul-gestor) !important;
+    padding-left: 5px;
+}
+
+/* Ícones Sociais */
+.adm-ft-social {
+    font-size: 1.2rem;
+    transition: transform 0.3s ease;
+    display: inline-block;
+}
+
+.adm-ft-social:hover {
+    transform: translateY(-3px);
+}
+
+/* Ponto Pulsante de Status */
+.adm-ft-dot {
+    width: 10px;
+    height: 10px;
+    background-color: #28a745;
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 0 rgba(40, 167, 69, 0.4);
+    animation: admPulse 2s infinite;
+}
+
+@keyframes admPulse {
+    0% { box-shadow: 0 0 0 0 rgba(40, 167, 69, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(40, 167, 69, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(40, 167, 69, 0); }
+}
+
+/* Ajuste de cores herdado do projeto */
+.text-azul {
+    color: var(--azul-gestor) !important;
+}
+
+/* Títulos e Branding */
+.adm-brand-font { font-family: 'Pacifico', cursive; color: var(--azul-projeto); }
+
+/* Card de Cadastro */
+.adm-reg-card {
+    border: none;
+    border-radius: 30px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+    animation: fadeIn 0.8s ease-out;
+}
+
+/* Estilização dos Inputs */
+.adm-reg-input {
+    border-radius: 50px !important;
+    padding: 12px 25px !important;
+    border: 1px solid #eee !important;
+    background-color: #fcfcfc !important;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.adm-reg-input:focus {
+    box-shadow: 0 5px 15px rgba(74, 144, 226, 0.1) !important;
+    border-color: var(--azul-projeto) !important;
+    background-color: #fff !important;
+}
+
+.adm-reg-input::placeholder {
+    font-style: italic;
+    color: #adb5bd;
+}
+
+/* Botão Principal */
+.adm-reg-btn {
+    font-family: 'Pacifico', cursive;
+    background-color: var(--verde-projeto) !important;
+    color: white !important;
+    border-radius: 50px !important;
+    font-size: 1.5rem !important;
+    padding: 10px 40px !important;
+    border: none !important;
+    transition: transform 0.2s ease;
+}
+
+.adm-reg-btn:hover {
+    filter: brightness(1.05);
+    transform: scale(1.03);
+}
+
+/* Checkbox Customizado */
+.form-check-input:checked {
+    background-color: var(--verde-projeto);
+    border-color: var(--verde-projeto);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+        /* Tabela */
+/* Estilo para o cabeçalho da tabela */
+.app-table-header th {
+    font-weight: 700;
+    color: #6c757d;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+}
+
+/* Efeito de hover suave nas linhas */
+.table-hover tbody tr:hover {
+    background-color: rgba(74, 144, 226, 0.03);
+    transition: background-color 0.2s ease;
+}
+
+/* Botões de Ação na Tabela */
+.btn-outline-primary:hover {
+    background-color: var(--azul-projeto) !important;
+    color: white !important;
+}
+
+.btn-outline-danger:hover {
+    background-color: #dc3545 !important;
+    color: white !important;
+}
+
+/* Ajuste de badges */
+.badge {
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600;
+    padding: 6px 12px;
+}
+
+/* Mantendo o arredondamento consistente com o Dashboard */
+.app-rounded-card {
+    border-radius: 1.5rem !important;
+    overflow: hidden; /* Garante que o cabeçalho da tabela respeite o arredondamento */
+}
+
+
+
+/* 1. Ajuste de Tipografia para combinar com o sistema */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+   
+
+/* 2. Customização dos inputs para um visual mais moderno */
+.form-select {
+    border-color: #e2e8f0 !important;
+    background-color: #ffffff;
+    color: #4a5568;
+    transition: all 0.2s ease;
+}
+
+.form-select:focus {
+    border-color: #67ac7d !important; /* Verde do projeto ao focar */
+    box-shadow: 0 0 0 0.25rem rgba(103, 172, 125, 0.15);
+}
+
+/* 3. Feedback visual no botão 'Gerar' */
+.btn-lg {
+    transition: transform 0.1s ease, background-color 0.2s ease;
+}
+
+.btn-lg:hover {
+    background-color: #56966a !important;
+    transform: translateY(-1px);
+}
+
+.btn-lg:active {
+    transform: translateY(0);
+}
+
+/* 4. Estilo do Card para alinhar com o padrão de 'Visão Geral' */
+.card {
+    border: 1px solid rgba(0,0,0,0.03) !important;
+}
+
+/* 5. Ajuste fino nos labels */
+.form-label {
+    font-size: 0.9rem;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.4rem;
+}

@@ -1,0 +1,142 @@
+/* CSS mínimo para personalização visual específica */
+:root {
+    --azul-fundo: #3498db;
+    --azul-card: #8ec3ef;
+    --azul-input: #5fa4e1;
+    --azul-botao: #2980b9;
+    --azul-projeto: #4a90e2;
+    --verde-projeto: #8ac49a;
+}
+
+body { 
+    background-color: var(--azul-fundo); 
+    font-family: 'Quicksand', sans-serif; 
+}
+
+.font-pacifico { font-family: 'Pacifico', cursive; }
+
+/* Ajustes de cores não nativos do Bootstrap */
+.bg-custom-card { 
+    background-color: var(--azul-card); 
+    border-radius: 2.5rem; 
+}
+
+.bg-custom-input { 
+    background-color: var(--azul-input); 
+    border: none; 
+}
+
+.bg-custom-btn { 
+    background-color: var(--azul-botao); 
+    border: none; 
+}
+
+.custom-input::placeholder { 
+    color: rgba(255, 255, 255, 0.7); 
+    font-style: italic; 
+}
+
+.custom-input { 
+    color: white !important; 
+}
+
+/* Simulação de tela mobile no desktop */
+.app-container { 
+    width: 100%; 
+    /* Remova ou comente o max-width daqui para não afetar o modal globalmente */
+    /* max-width: 400px; */ 
+    margin-right: auto;
+    margin-left: auto;
+}
+
+/* Aplique o limite de largura apenas na tela de login/main, não no modal */
+main.app-container {
+    max-width: 400px;
+}
+
+/* Ajuste específico para o Modal não cortar */
+.modal-dialog.app-container {
+    max-width: 400px; /* Aqui ele limita a largura do modal no desktop */
+    margin: 1.75rem auto; /* Centraliza horizontalmente */
+    display: flex;
+    align-items: center;
+    min-height: calc(100% - 3.5rem); /* Ajuda na centralização vertical */
+}
+
+/* Corrigir o overflow do modal-content */
+.modal-content {
+    border-radius: 2rem;
+    border: none;
+    overflow: hidden; /* Garante que o fundo branco não "escape" do arredondamento */
+}
+
+.btnLogin { 
+    font-size: 12px !important; 
+}
+
+/* --- Estilos Exclusivos da Tela de Cadastro --- */
+
+.app-title { 
+    color: #4a90e2 !important; /* Azul do projeto */ 
+}
+
+/* Arredondamento extra para o card (estilo mobile moderno) */
+.app-rounded-card { 
+    border-radius: 2rem !important; 
+}
+
+/* Estilização dos inputs (itálico e arredondamento) */
+.app-input-text {
+    border-radius: 12px !important;
+    font-size: 0.95rem !important;
+}
+
+.app-input-text::placeholder {
+    font-style: italic;
+    color: rgb(51, 91, 131);
+}
+
+/* Botão Verde Customizado */
+.app-btn-action {
+    background-color: #8ac49a !important; /* Verde sugerido */
+    color: white !important;
+    border-radius: 15px !important;
+    font-size: 18px !important;
+    border: none !important;
+    padding: 10px !important;
+    transition: transform 0.2s ease, filter 0.2s ease;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+.app-btn-action:hover {
+    filter: brightness(1.05);
+    transform: translateY(-2px);
+}
+
+/* Customização da cor do Radio Check */
+.app-check-green:checked {
+    background-color: #8ac49a !important;
+    border-color: #8ac49a !important;
+}
+
+/* Link com cor do projeto e itálico */
+.app-link-style {
+    color: #4a90e2 !important;
+    font-style: italic;
+}
+
+/* Animação de entrada (Fade In + Slide) */
+.app-fade-in { 
+    animation: appFadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; 
+}
+
+@keyframes appFadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

@@ -1,0 +1,61 @@
+:root {
+    --bg-light: #f4f4f4;
+    --bg-dashboard: #f0f7ff;
+    --verde-suave: #8ac49a;
+    --verde-logo: #4caf50;
+    --verde-projeto: #67ac7d;
+    --azul-logo: #1a5c85;
+    --azul-claro: #4a90e2;
+    --azul-escuro: #1a5c85;
+    --cinza-texto: #333;
+    --card-border: #4a90e2;
+}
+
+body { 
+    background-color: var(--bg-dashboard); 
+    font-family: 'Quicksand', sans-serif;
+    color: var(--cinza-texto);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* O correto em CSS é min-height e o valor 100vh */
+    margin: 0;
+}
+.app-container { max-width: 500px; margin: 0 auto; }
+
+/* Efeito de flutuar no Logo */
+.floating-logo {
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* Efeito de digitação no texto */
+.typing-text {
+    display: inline-block;
+    overflow: hidden;
+    border-right: .15em solid orange;
+    white-space: nowrap;
+    margin: 0 auto;
+    letter-spacing: .10em;
+    animation: 
+        typing 2s steps(30, end),
+        blink-caret .5s step-end infinite;
+}
+
+@keyframes typing {
+    from { width: 0 }
+    to { width: 100% }
+}
+
+@keyframes blink-caret {
+    from, to { border-color: transparent }
+    50% { border-color: #0d6efd; }
+}
+
+/* Garante que o container ocupe a tela toda se o Bootstrap falhar */
+.min-vh-100 {
+    min-height: 100vh !important;
+}
